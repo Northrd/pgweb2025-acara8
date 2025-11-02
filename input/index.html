@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Penduduk</title>
+</head>
+<body>
+    <h2>Form Input</h2>
+
+    <form action="input.php" method="post" onsubmit="return validateForm()">
+        <label for="kecamatan">Kecamatan:</label><br>
+        <input type="text" id="kecamatan" name="kecamatan" value=""><br><br>
+
+        <label for="luas">Luas:</label><br>
+        <input type="text" id="luas" name="luas" value=""><br><br>
+
+        <label for="jumlah_penduduk">Jumlah Penduduk:</label><br>
+        <input type="text" id="jumlah_penduduk" name="jumlah_penduduk" value=""><br><br>
+
+        <label for="longitude">Longitude:</label><br>
+        <input type="text" id="longitude" name="longitude" value=""><br><br>
+
+        <label for="latitude">Latitude:</label><br>
+        <input type="text" id="latitude" name="latitude" value=""><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <p id="Informasi"></p>
+
+    <script>
+        function validateForm() {
+            let luas = document.getElementById("luas").value;
+            let text="";
+            if (isNaN(luas)|| luas<1) {
+                text = "Data luas harus angka dan tidak boleh bernilai negatif";
+                //strop the form submission
+                event.preventDefault();
+            }
+            document.getElementById("Informasi").innerHTML = text;
+        }
+    </script>
+</body>
+</html>
